@@ -1,0 +1,320 @@
+{% extends 'products/base.html' %}
+{% load static %} <!-- не наследуется от шаблона -->
+
+{% block css %}
+    <link href="{% static 'vendor/css/index.css' %}" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <style>
+        body {
+            background: #eee;
+        }
+
+        .chat-list {
+            padding: 0;
+            font-size: .8rem;
+            max-height: 400px; /* Максимальна висота чату */
+            overflow-y: auto; /* Додавання вертикального скролу */
+        }
+
+        .chat-list li {
+            margin-bottom: 10px;
+            color: #ffffff;
+            overflow: auto;
+        }
+
+        .chat-list .chat-img {
+            width: 48px;
+            margin-right: 10px; /* Додали відступ справа для картинок користувачів */
+        }
+
+        .chat-list .chat-img img {
+            border-radius: 50%;
+            width: 100%;
+        }
+
+        .chat-list .chat-message {
+            border-radius: 50px;
+            background: #5a99ee;
+            display: inline-block;
+            padding: 10px 20px;
+            position: relative;
+        }
+
+        .chat-list .chat-message:before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            width: 0;
+            height: 0;
+        }
+
+        .chat-list .chat-message h5 {
+            margin: 0 0 5px 0;
+            font-weight: 600;
+            line-height: 100%;
+            font-size: .9rem;
+        }
+
+        .chat-list .chat-message p {
+            line-height: 18px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .chat-list .chat-body {
+            width: calc(100% - 58px); /* Відняли 58px (ширина картинки + відступ справа) від ширини чат-боді */
+        }
+
+        .chat-list .in .chat-message:before {
+            left: -12px;
+            border-bottom: 20px solid transparent;
+            border-right: 20px solid #5a99ee;
+        }
+
+        .chat-list .out .chat-img {
+            float: right;
+            margin-right: 0; /* Забрали відступ для картинки системи, щоб вона була з правого боку */
+            margin-left: 10px; /* Додали відступ зліва для картинки системи */
+        }
+
+        .chat-list .out .chat-body {
+            float: right;
+            margin-left: 0; /* Забрали відступ для тіла повідомлення системи, щоб воно було з правого боку */
+            margin-right: 58px; /* Додали відступ справа для тіла повідомлення системи */
+            text-align: right;
+        }
+
+        .chat-list .out .chat-message {
+            background: #fc6d4c;
+        }
+
+        .chat-list .out .chat-message:before {
+            right: -12px;
+            border-bottom: 20px solid transparent;
+            border-left: 20px solid #fc6d4c;
+        }
+
+        .card .card-header:first-child {
+            border-radius: 0.3rem 0.3rem 0 0;
+        }
+
+        .card .card-header {
+            background: #17202b;
+            border: 0;
+            font-size: 1rem;
+            padding: .65rem 1rem;
+            position: relative;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .content {
+            margin-top: 40px;
+            margin-bottom: 60px; /* Додатковий відступ вниз */
+        }
+
+        .chat-input {
+            margin-top: 20px;
+        }
+
+        .message-input {
+            border-radius: 20px;
+            width: calc(100% - 50px); /* 50px - width of the button */
+        }
+
+        .send-button {
+            border-radius: 20px;
+            width: 50px;
+            margin-left: -5px;
+        }
+    </style>
+
+<div class="container content">
+    <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>Chat</span>
+                    <div class="btn-group">
+                        <a class="btn btn-success btn-lg" href="{% url 'products:subcategory' 4%}">
+                            64С
+                        </a>
+                        <a class="btn btn-primary btn-lg" href="{% url 'products:subcategory' 5 %}">
+                            14А
+                        </a>
+                        <a class="btn btn-info btn-lg" href="{% url 'products:subcategory' 6 %}">
+                            54С
+                        </a>
+                        <a class="btn btn-warning btn-lg" href="{% url 'products:subcategory' 3 %}">
+                            25А
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body height3" id="chat-body" style="max-height: 600px; overflow-y: auto;">
+
+                    <ul class="chat-list" id="chat-scroll">
+                        <!-- Повідомлення будуть додаватися тут з допомогою JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row chat-input">
+        <div class="col-12">
+            <div class="input-group">
+                <input type="text" class="form-control message-input" id="message-input" placeholder="Введіть повідомлення">
+                <div class="input-group-append">
+                    <button class="btn btn-primary send-button" id="send-button" type="button"><i class="fa fa-paper-plane" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const chatBody = document.getElementById('chat-body');
+        const messageInput = document.getElementById('message-input');
+        const sendButton = document.getElementById('send-button');
+
+        // Передача базового URL из Django в JavaScript
+        const subcategoryUrlBase = "{% url 'products:category' 1 %}".replace('1', '');
+
+        function scrollToBottom() {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function sendMessage(sender, messageText) {
+            const message = document.createElement('li');
+            message.classList.add(sender === 'system' ? 'in' : 'out');
+            message.innerHTML = `
+                <div class="chat-img">
+                    <img alt="Avatar" src="${sender === 'system' ? 'https://bootdey.com/img/Content/avatar/avatar2.png' : 'https://bootdey.com/img/Content/avatar/avatar6.png'}" style="-webkit-border-radius: 50px; -moz-border-radius: 50px; border-radius: 50px; width: 100%; max-width: 48px; max-height: 48px;">
+                </div>
+                <div class="chat-body">
+                    <div class="chat-message">
+                        <h5>${sender === 'system' ? 'Система' : 'Пользователь'}</h5>
+                        <p>${messageText}</p>
+                    </div>
+                </div>
+            `;
+            chatBody.appendChild(message);
+            scrollToBottom(); // Прокручуємо чат вниз
+            if (sender === 'user') {
+                respondToUser(messageText);
+            }
+        }
+
+        function sendMessageWithButtons(sender, message, buttons) {
+            const messageItem = document.createElement('li');
+            messageItem.classList.add('in');
+
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chat-img');
+            const imgSrc = sender === 'system' ? 'https://bootdey.com/img/Content/avatar/avatar2.png' : 'https://bootdey.com/img/Content/avatar/avatar6.png';
+            messageDiv.innerHTML = `
+                <img alt="Avatar" src="${imgSrc}" style="-webkit-border-radius: 50px; -moz-border-radius: 50px; border-radius: 50px; width: 100%; max-width: 48px; max-height: 48px;">
+            `;
+            messageItem.appendChild(messageDiv);
+
+            const chatBodyDiv = document.createElement('div');
+            chatBodyDiv.classList.add('chat-body');
+            const chatMessageDiv = document.createElement('div');
+            chatMessageDiv.classList.add('chat-message');
+            const h5 = document.createElement('h5');
+            h5.textContent = sender === 'system' ? 'Система' : 'Пользователь';
+            const p = document.createElement('p');
+            p.textContent = message;
+            chatMessageDiv.appendChild(h5);
+            chatMessageDiv.appendChild(p);
+            chatBodyDiv.appendChild(chatMessageDiv);
+            messageItem.appendChild(chatBodyDiv);
+
+            const buttonContainer = document.createElement('div');
+            buttonContainer.classList.add('button-container');
+
+            buttons.forEach(buttonText => {
+                const button = document.createElement('button');
+                button.textContent = buttonText;
+                button.classList.add('response-button');
+                button.addEventListener('click', () => {
+                    handleParameterSelection(buttonText);
+                });
+                buttonContainer.appendChild(button);
+            });
+
+            chatMessageDiv.appendChild(buttonContainer);
+            chatBody.appendChild(messageItem);
+            scrollToBottom();
+        }
+
+        function respondToUser(messageText) {
+    fetch("{% url 'recommendation:ask' %}", {
+        method: 'POST',
+        body: JSON.stringify({ query: messageText }),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.stones && data.stones.length > 0) {
+            const stone = data.stones[0];
+            const message = `Рекомендований абразивний круг: <a href="${subcategoryUrlBase}">${stone.name}</a>`;
+            sendMessage('system', message);
+        } else if (data.question) {
+            sendMessageWithButtons('system', data.question, ['Так', 'Ні']);
+        } else {
+            sendMessage('system', data.question);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        sendMessage('system', 'Виникла помилка при обробці запиту. Спробуйте ще раз.');
+    });
+}
+
+
+        function handleParameterSelection(parameter) {
+            if (parameter === 'Так') {
+                sendMessage('system', 'Рекомендую: Електрокорунд білий (25А)');
+            } else if (parameter === 'Ні') {
+                sendMessage('system', 'Рекомендую: Електрокорунд нормальний (14А)');
+            }
+            // Удаляем кнопки после выбора
+            const buttonContainer = document.querySelector('.button-container');
+            if (buttonContainer) {
+                buttonContainer.remove();
+            }
+        }
+
+        sendButton.addEventListener('click', function() {
+            const messageText = messageInput.value.trim();
+            if (messageText !== '') {
+                sendMessage('user', messageText);
+                messageInput.value = ''; // Очищаем поле ввода
+            }
+        });
+
+        messageInput.addEventListener('keypress', function(event) {            if (event.keyCode === 13) {
+                const messageText = messageInput.value.trim();
+                if (messageText !== '') {
+                    sendMessage('user', messageText);
+                    messageInput.value = ''; // Очищаем поле ввода
+                }
+            }
+        });
+
+        sendMessage('system', 'Привіт! Що збираєтесь шліфувати?');
+    });
+</script>
+
+
+
+
+
+{% endblock %}
+
+

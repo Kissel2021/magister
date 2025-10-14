@@ -1,0 +1,11 @@
+[
+  {
+    "model": "products.productsubcategory",
+    "pk": 1,
+    "fields": {
+      "name": "25A",
+      "description": "all types of steal(йцукен)",
+      "category": 2
+    }
+  }
+]

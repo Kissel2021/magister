@@ -1,0 +1,18 @@
+[
+  {
+    "model": "products.productcategory",
+    "pk": 1,
+    "fields": {
+      "name": "Абразивні кола",
+      "description": "Для заточки всіх видів інструментальних сталей"
+    }
+  },
+  {
+    "model": "products.productcategory",
+    "pk": 2,
+    "fields": {
+      "name": "Ельборові круги",
+      "description": "Надміцний абразивний матеріал кубічний нітрид бору"
+    }
+  }
+]

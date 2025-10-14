@@ -1,0 +1,30 @@
+[
+  {
+    "model": "products.product",
+    "pk": 1,
+    "fields": {
+      "name": "400x40x127",
+      "description": "all types of steel",
+      "short_description": "CM2(L)",
+      "price": "1000.00",
+      "quantity": 5,
+      "image": "products_images/25А_03VxBGs.JPG",
+      "category": 2,
+      "subcategory": 1
+    }
+  },
+  {
+    "model": "products.product",
+    "pk": 2,
+    "fields": {
+      "name": "300x40x76",
+      "description": "Test",
+      "short_description": "Test",
+      "price": "500.00",
+      "quantity": 3,
+      "image": "products_images/25A.JPG",
+      "category": 2,
+      "subcategory": 1
+    }
+  }
+]

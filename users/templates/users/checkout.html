@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформлення замовлення</title>
+</head>
+<body>
+    <h1>Оформлення замовлення</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>Ім'я: {{ user.first_name }} {{ user.last_name }}</p>
+        <p>Email: {{ user.email }}</p>
+        <p>Адреса доставки: <input type="text" name="address" value="{{ user.profile.address }}"></p>
+        <table>
+            <tr>
+                <th>Товар</th>
+                <th>Кількість</th>
+                <th>Ціна</th>
+                <th>Сума</th>
+            </tr>
+            {% for basket in baskets %}
+            <tr>
+                <td>{{ basket.product.name }}</td>
+                <td>{{ basket.quantity }}</td>
+                <td>{{ basket.product.price }}</td>
+                <td>{{ basket.quantity * basket.product.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <button type="submit">Підтвердити замовлення</button>
+    </form>
+</body>
+</html>

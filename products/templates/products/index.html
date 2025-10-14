@@ -1,0 +1,71 @@
+{% extends 'products/base.html' %}
+{% load static %} <!-- не наследуется от шаблона -->
+
+{% block css %}
+    <link href="{% static 'vendor/css/index.css' %}" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+	<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" class="map">
+{% endblock %}
+
+
+{% block content %}
+
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-12">
+                <h1 class="mt-5 text-center">Store</h1>
+                    <p class="text-center">
+                        Великий асортимент абразивної продукції, шліфувальні матеріали, абразивний інструмент і витратна шліфувальна продукція, комплектуючі та насадки на шліфувальний інструмент.
+                    </p>
+
+                <button id="start-purchase-btn" type="button" class="btn btn-lg btn-primary">
+                    <a id="start-purchase-link" href="{% url 'products:index' %}" class="text-white text-decoration-none">
+                        Почати покупки
+                    </a>
+                </button>
+            </div>
+            <div class="col-12 mt-4">
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1870.431700594849!2d35.00965331920023!3d48.472071401183726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40dbe2546d5f643d%3A0x5dce82ade7fe5144!2zUnlub2sgIkt1cmNoYXRvdnPKuWt5eSIsINCy0YPQu9C40YbRjyDQmtGD0YDRh9Cw0YLQvtCy0LAsIDcsINCU0L3RltC_0YDQviwg0JTQvdGW0L_RgNC-0L_QtdGC0YDQvtCy0YHRjNC60LAg0L7QsdC70LDRgdGC0YwsIDQ5MDAw!5e0!3m2!1sru!2sua!4v1715285034230!5m2!1sru!2sua" style="border:0; width: 100%; height: 300px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+
+
+{% block footer %}
+<footer class="py-3 bg-dark fixed-bottom">
+    <div class="container">
+        <div class="row d-flex justify-content-between align-items-center">
+            <div class="col-md-6 col-lg-4 text-white">
+                <p><i class="fa fa-phone" aria-hidden="true"></i> Номера гарячої лінії:</p>
+                <ul class="list-unstyled">
+                    <li>+380(00)-000-00-00</li>
+                    <li>+380(66)-666-66-66</li>
+                    <li>+380(98)-977-77-77</li>
+                </ul>
+            </div>
+            <div class="col-md-6 col-lg-4 text-white">
+                <p><i class="fa fa-envelope" aria-hidden="true"></i> Наша пошта: Store@gmail.com</p>
+                <p><i class="fa fa-map-marker" aria-hidden="true"></i> Адреса: ул. Курчатова, 7, </br> Дніпро, Дніпропетровська область</p>
+            </div>
+            <div class="col-12 text-center text-md-right">
+                <p class="text-white">My &copy; Store 2024</p>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}
+
+
+
+
+
+
+
+

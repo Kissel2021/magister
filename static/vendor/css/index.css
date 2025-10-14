@@ -1,0 +1,77 @@
+body {
+    background: url("../img/wallpaper.jpg") no-repeat center top fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    background-size: cover;
+    -o-background-size: cover;
+    padding-top: 56px;
+}
+
+#start-purchase-btn {
+    background-color: #23364e;
+    border-color: #23364e;
+    color: white;
+    width: 100%; /* Кнопка занимает всю ширину контейнера */
+    padding: 10px;
+    font-size: 1rem;
+}
+
+#start-purchase-link {
+    text-decoration: none;
+    color: white;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.embed-responsive {
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px; /* Уменьшаем отступы */
+    }
+
+    h1 {
+        font-size: 1.8rem; /* Уменьшаем размер заголовка */
+    }
+
+    p {
+        font-size: 1rem; /* Более удобный размер текста для мобильных */
+    }
+
+    #start-purchase-btn {
+        font-size: 0.9rem;
+    }
+
+    iframe {
+        height: 250px; /* Уменьшаем высоту карты */
+    }
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.5rem; /* Еще меньше размер текста для SE */
+        text-align: center; /* Центруем заголовок */
+    }
+
+    p {
+        font-size: 0.9rem;
+        text-align: center; /* Центрируем текст */
+    }
+
+    #start-purchase-btn {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+
+    iframe {
+        height: 200px; /* Уменьшаем высоту карты для маленьких экранов */
+    }
+
+    footer {
+        font-size: 0.8rem; /* Уменьшаем текст в футере */
+        text-align: center;
+    }
+}
