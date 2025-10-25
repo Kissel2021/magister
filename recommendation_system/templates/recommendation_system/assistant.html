@@ -1,0 +1,80 @@
+{% extends 'products/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container content">
+    <!-- Заголовок -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-3">AI Assistant</h3>
+        </div>
+    </div>
+
+    <!-- Окно чата -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    Чат з асистентом
+                </div>
+                <div class="card-body" id="chat-body" style="max-height: 500px; overflow-y: auto;">
+                    <ul class="chat-list list-unstyled" id="chat-scroll"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ввод -->
+    <div class="row chat-input mt-3">
+        <div class="col-12">
+            <div class="input-group">
+                <input type="text" class="form-control" id="message-input" placeholder="Введіть повідомлення...">
+                <div class="input-group-append">
+                    <button class="btn btn-success" id="send-button" type="button">
+                        <i class="fa fa-paper-plane"></i> Надіслати
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS логика -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const chatBody = document.getElementById('chat-scroll');
+    const messageInput = document.getElementById('message-input');
+    const sendButton = document.getElementById('send-button');
+
+    function scrollToBottom() {
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function sendMessage(sender, text, html=false) {
+        const message = document.createElement('li');
+        message.classList.add(sender === 'system' ? 'in' : 'out');
+        message.innerHTML = `
+            <div class="chat-message ${sender === 'system' ? 'bg-light p-2 rounded' : 'bg-primary text-white p-2 rounded'} mb-2">
+                ${html ? text : `<p class="mb-0">${text}</p>`}
+            </div>`;
+        chatBody.appendChild(message);
+        scrollToBottom();
+    }
+
+
+
+    sendButton.addEventListener("click", function() {
+        const text = messageInput.value.trim();
+        if (text) {
+            sendMessage("user", text);
+            respondToUser(text);
+            messageInput.value = "";
+        }
+    });
+
+    messageInput.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") sendButton.click();
+    });
+});
+</script>
+{% endblock %}
